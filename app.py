@@ -9,7 +9,9 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from backend import run_travel_agent
-
+# this is to allow nested eventloops for aysnc calls in FastAPI
+import nest_asyncio
+nest_asyncio.apply()
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
